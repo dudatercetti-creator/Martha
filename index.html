@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Martha</title>
+<meta name="description" content="Martha é uma assistente de estudos com IA para quem se prepara em cursinho popular. Do tempo que você tem ao lugar que você quer.">
+<meta name="theme-color" content="#791E94">
+<style>
+/* Paleta do moodboard. Open Sauce One em toda a página; títulos em bold. */
+@font-face{font-family:"Open Sauce One";font-weight:400;font-display:swap;src:url(assets/open-sauce-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sauce One";font-weight:600;font-display:swap;src:url(assets/open-sauce-one-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sauce One";font-weight:700;font-display:swap;src:url(assets/open-sauce-one-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light;--cafe:#130303;--fumaca:#EFF0EE;--lilas:#DCCFEC;--pervinca:#A997DF;--orquidea:#791E94;--titulo:"Open Sauce One","Open Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--orquidea);color:var(--cafe);font:400 1.0625rem/1.6 "Open Sauce One","Open Sans",system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding-inline:max(5vw,18px)}
+section{padding-block:clamp(64px,9vw,120px)}
+.in{max-width:1200px;margin-inline:auto}
+h1,h2,h3{font-family:var(--titulo);font-weight:700;line-height:1.08;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,4.6vw,3.25rem);max-width:19ch}
+h3{font-size:1.5rem}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em}
+.bt{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;border-radius:26px 30px 24px 32px;font-weight:600;text-decoration:none;background:var(--lilas);color:var(--orquidea);border:2px solid var(--lilas)}
+.bt:hover{background:var(--fumaca);border-color:var(--fumaca)}
+.bt.b2{background:none;color:var(--fumaca);border-color:var(--pervinca)}
+.bt.b2:hover{background:var(--fumaca);color:var(--orquidea);border-color:var(--fumaca)}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+.pular{position:absolute;left:12px;top:-80px;z-index:20;background:var(--fumaca);color:var(--orquidea);padding:12px 18px;font-weight:600}
+.pular:focus{top:12px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<path id="logo-flor" fill-rule="evenodd" d="M 1473 553 C 1420 560,1355 616,1309 693 C 1302 705,1298 710,1298 707 C 1298 707,1296 700,1295 693 C 1281 615,1264 591,1219 582 C 1206 579,1188 579,1182 581 C 1179 582,1175 583,1172 583 C 1131 583,1120 657,1147 749 C 1150 761,1149 763,1143 758 C 1137 753,1098 737,1081 731 C 1072 728,1049 723,1038 722 C 1033 722,1025 721,1022 720 C 1012 719,977 721,973 723 C 972 724,970 724,968 724 C 962 723,947 728,940 733 C 931 739,924 751,921 763 C 915 801,973 853,1057 885 C 1078 893,1082 887,1080 855 C 1078 835,1080 832,1093 830 C 1100 829,1099 827,1086 823 C 1080 820,1073 817,1070 815 C 1066 813,1061 810,1058 809 C 1054 807,1050 804,1048 803 C 1046 801,1042 798,1039 796 C 1027 786,1022 782,1018 776 C 1016 772,1015 769,1015 768 C 1016 767,1030 768,1032 770 C 1033 770,1036 772,1040 773 C 1048 776,1061 781,1069 785 C 1077 789,1088 798,1107 815 C 1122 829,1125 831,1129 832 C 1138 834,1140 837,1139 856 C 1139 890,1145 898,1173 900 C 1195 900,1199 904,1199 919 C 1199 943,1197 945,1171 952 C 1154 957,1149 960,1145 968 C 1137 984,1133 1039,1140 1040 C 1142 1041,1142 1041,1142 1042 C 1135 1059,1151 1087,1168 1087 C 1171 1087,1190 1082,1193 1080 C 1193 1080,1195 1076,1197 1072 C 1200 1066,1203 1062,1204 1065 C 1204 1076,1207 1086,1213 1099 C 1221 1115,1222 1119,1218 1124 C 1214 1128,1214 1130,1216 1136 C 1216 1138,1218 1145,1219 1151 C 1235 1222,1267 1303,1286 1323 C 1298 1336,1315 1338,1322 1327 C 1323 1325,1326 1323,1328 1321 C 1337 1317,1348 1295,1352 1276 C 1352 1273,1353 1268,1354 1264 C 1357 1252,1357 1191,1354 1165 C 1352 1154,1351 1139,1350 1131 C 1348 1108,1343 1081,1340 1066 C 1339 1062,1338 1056,1337 1053 C 1337 1050,1336 1047,1336 1047 C 1335 1043,1341 1046,1348 1054 C 1360 1065,1386 1086,1387 1085 C 1389 1085,1388 999,1387 991 C 1376 941,1307 943,1294 993 C 1292 1003,1291 1028,1291 1084 C 1290 1143,1291 1139,1283 1143 C 1275 1146,1237 1146,1231 1142 C 1226 1139,1225 1132,1227 1089 C 1229 1068,1229 1046,1228 945 C 1226 818,1226 821,1231 815 C 1238 809,1282 810,1289 817 C 1295 824,1297 834,1293 855 C 1289 881,1290 904,1294 908 C 1298 912,1299 912,1328 908 C 1388 898,1416 906,1434 938 C 1448 961,1455 1008,1453 1049 C 1452 1054,1453 1071,1454 1087 C 1454 1106,1455 1117,1454 1124 C 1453 1136,1452 1134,1467 1144 C 1520 1178,1549 1186,1563 1169 C 1565 1167,1568 1164,1570 1163 C 1574 1162,1584 1147,1584 1142 C 1584 1141,1584 1139,1585 1138 C 1587 1134,1584 1134,1569 1139 C 1534 1149,1523 1149,1503 1140 C 1466 1122,1449 1073,1466 1036 C 1469 1027,1470 1022,1467 1018 C 1464 1014,1466 1013,1470 1016 C 1474 1020,1474 1020,1482 1014 C 1485 1012,1489 1009,1490 1008 C 1491 1007,1491 1006,1491 1005 C 1491 1004,1491 1004,1493 1005 C 1494 1005,1496 1005,1500 1004 C 1503 1002,1508 1001,1510 1001 C 1516 1000,1515 998,1506 987 C 1501 981,1498 976,1498 975 C 1498 972,1506 981,1514 992 C 1518 998,1518 998,1522 998 C 1529 999,1528 996,1518 985 C 1508 973,1506 970,1508 970 C 1509 970,1524 985,1529 991 C 1532 996,1536 998,1538 996 C 1539 994,1538 993,1528 980 C 1513 962,1513 962,1505 962 C 1487 962,1468 943,1473 931 C 1475 927,1475 926,1463 918 C 1450 910,1451 910,1482 906 C 1490 906,1499 904,1526 899 C 1544 896,1575 889,1597 882 C 1623 874,1668 854,1676 847 C 1678 845,1680 844,1680 844 C 1681 844,1683 842,1684 839 C 1686 837,1688 835,1691 833 C 1696 831,1707 822,1708 819 C 1708 818,1710 816,1711 815 C 1715 810,1717 803,1716 798 C 1715 796,1715 792,1715 790 C 1715 785,1711 780,1707 778 C 1687 768,1647 764,1611 767 C 1558 773,1507 782,1472 792 C 1466 794,1467 791,1476 781 C 1491 763,1494 759,1509 740 C 1546 689,1556 673,1566 651 C 1578 624,1582 606,1578 593 C 1571 569,1514 548,1473 553 M 1502 628 C 1499 639,1498 640,1500 639 C 1505 636,1510 618,1506 618 C 1505 618,1504 621,1502 628 M 1472 625 C 1460 634,1438 652,1434 658 C 1433 659,1428 665,1424 670 C 1395 702,1369 746,1351 792 C 1343 813,1343 814,1361 795 C 1403 752,1456 681,1475 642 C 1480 632,1484 622,1484 620 C 1485 618,1480 620,1472 625 M 1563 634 C 1561 640,1560 646,1560 646 C 1559 649,1562 647,1563 644 C 1567 636,1570 623,1567 623 C 1566 623,1565 627,1563 634 M 1156 627 C 1154 628,1153 632,1153 634 C 1153 637,1152 640,1151 641 C 1149 645,1149 652,1151 656 C 1153 661,1155 660,1156 651 C 1156 647,1157 642,1158 639 C 1161 629,1162 625,1161 624 C 1160 623,1157 624,1156 627 M 1179 654 C 1179 663,1179 665,1180 665 C 1181 665,1182 663,1182 654 C 1182 644,1181 643,1180 643 C 1179 643,1179 644,1179 654 M 1278 710 C 1278 712,1279 719,1280 726 C 1282 739,1283 742,1285 738 C 1286 735,1280 708,1279 708 C 1278 708,1277 708,1278 710 M 1257 730 C 1257 731,1258 739,1260 747 C 1261 758,1262 763,1263 763 C 1265 763,1265 761,1263 752 C 1261 735,1259 728,1258 728 C 1257 728,1256 728,1257 730 M 1596 817 C 1564 821,1546 824,1531 827 C 1514 831,1495 836,1489 839 C 1485 840,1481 842,1479 842 C 1474 843,1454 849,1448 851 C 1427 860,1495 855,1548 844 C 1581 838,1626 822,1624 818 C 1624 817,1603 816,1596 817 M 1074 1033 C 1027 1103,989 1200,994 1239 C 1000 1298,1060 1280,1115 1202 C 1117 1199,1121 1195,1122 1193 C 1128 1188,1154 1150,1153 1148 C 1153 1146,1151 1146,1146 1145 C 1133 1144,1120 1139,1109 1130 C 1101 1125,1102 1124,1095 1137 C 1091 1143,1087 1149,1086 1151 L 1083 1154 1084 1151 C 1084 1149,1087 1142,1090 1134 C 1098 1119,1098 1120,1092 1112 C 1082 1097,1079 1084,1079 1053 C 1078 1028,1078 1027,1074 1033 M 1550 1038 C 1527 1044,1519 1056,1526 1075 C 1534 1094,1556 1101,1578 1090 C 1589 1084,1589 1086,1577 1060 C 1564 1034,1565 1034,1550 1038"/>
+<path id="logo-nome" fill-rule="evenodd" d="M 1236 813 C 1232 814,1229 817,1227 822 C 1227 825,1227 863,1228 945 C 1229 1046,1229 1068,1227 1089 C 1225 1132,1226 1139,1231 1142 C 1237 1146,1275 1146,1283 1143 C 1291 1139,1290 1143,1291 1084 C 1291 994,1292 985,1308 969 C 1331 946,1369 951,1382 979 C 1388 991,1388 990,1388 1064 C 1388 1139,1388 1136,1394 1142 C 1401 1148,1434 1148,1447 1143 C 1454 1140,1455 1125,1454 1087 C 1453 1071,1452 1054,1453 1049 C 1455 1008,1448 961,1434 938 C 1416 906,1388 898,1328 908 C 1299 912,1298 912,1294 908 C 1290 904,1289 881,1293 855 C 1297 829,1294 817,1283 813 C 1278 812,1240 811,1236 813 M 1094 830 C 1080 832,1078 835,1079 854 C 1082 880,1077 891,1063 897 C 1042 904,1041 937,1062 947 C 1078 955,1078 955,1078 1017 C 1079 1081,1080 1092,1091 1110 C 1112 1146,1159 1156,1203 1134 C 1223 1123,1224 1120,1213 1099 C 1203 1080,1200 1078,1182 1083 C 1157 1090,1144 1080,1139 1049 C 1139 1044,1138 1038,1137 1035 C 1135 1015,1139 980,1145 968 C 1149 960,1154 957,1171 952 C 1197 945,1199 943,1199 919 C 1199 904,1195 900,1173 900 C 1146 898,1139 890,1139 856 C 1140 832,1140 832,1105 829 C 1101 829,1097 829,1094 830 M 1023 900 C 1021 900,1015 902,1009 904 C 976 916,977 916,966 907 C 958 900,953 899,924 900 C 901 901,904 891,903 983 C 903 1039,902 1066,901 1086 C 898 1125,900 1138,906 1142 C 913 1147,946 1147,955 1143 C 963 1139,963 1142,963 1087 C 963 993,974 965,1013 962 C 1038 959,1042 955,1042 927 C 1043 903,1038 896,1023 900 M 408 901 C 403 902,392 905,384 908 C 367 914,369 914,332 907 C 293 901,291 901,288 908 C 286 912,286 1119,288 1128 C 292 1144,300 1148,327 1144 C 351 1142,351 1142,350 1074 C 349 1012,351 998,360 979 C 376 946,423 943,438 974 C 444 987,445 997,447 1072 C 448 1131,448 1131,450 1136 C 455 1145,467 1148,493 1145 C 514 1142,515 1138,513 1045 C 512 1000,513 993,519 979 C 532 952,576 943,595 964 C 607 978,608 984,610 1066 C 612 1149,609 1142,642 1142 C 667 1142,669 1141,674 1126 C 679 1113,679 1101,676 1066 C 675 1057,674 1035,673 1018 C 672 961,667 945,645 925 C 610 893,564 891,520 920 C 496 935,485 935,469 920 C 449 901,433 897,408 901 M 775 901 C 734 906,697 923,697 935 C 697 946,710 959,724 961 C 730 963,732 962,751 956 C 791 942,831 951,830 974 C 830 985,826 988,794 992 C 726 1002,728 1001,716 1007 C 669 1032,674 1114,726 1139 C 744 1149,758 1149,786 1141 C 830 1128,842 1127,860 1134 C 880 1142,893 1141,894 1131 C 894 1119,894 979,893 970 C 889 919,843 892,775 901 M 1551 901 C 1507 907,1469 924,1472 937 C 1476 953,1503 968,1515 960 C 1546 940,1607 949,1607 973 C 1607 986,1598 990,1544 996 C 1502 1000,1490 1005,1474 1021 C 1444 1053,1460 1120,1503 1140 C 1522 1149,1533 1149,1567 1140 C 1592 1132,1606 1130,1617 1130 C 1622 1130,1625 1130,1645 1138 C 1655 1142,1664 1140,1668 1134 C 1670 1131,1671 980,1669 966 C 1663 918,1617 892,1551 901 M 784 1037 C 753 1040,741 1056,752 1078 C 764 1101,795 1101,818 1078 C 843 1053,831 1032,793 1036 C 792 1036,788 1036,784 1037 M 1561 1036 C 1532 1039,1518 1054,1526 1075 C 1534 1094,1556 1101,1578 1090 C 1609 1074,1618 1040,1591 1037 C 1581 1036,1569 1036,1561 1036"/>
+</defs></svg>
+
+<style>
+.topo{position:sticky;top:0;z-index:10;background:var(--orquidea);color:var(--fumaca)}
+.topo .in{display:flex;align-items:center;gap:8px 28px;min-height:72px;flex-wrap:wrap}
+.marca{margin-right:auto;display:block;line-height:0;padding:6px 0}
+.marca svg{width:118px;height:auto}
+.topo nav{display:flex;align-items:center;gap:4px 26px}
+.topo nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.topo nav a:hover{text-decoration:underline}
+.topo nav .bx{font-weight:600;background:var(--lilas);color:var(--orquidea);padding:0 20px;border-radius:22px 24px 20px 26px}
+.mn{display:none;min-height:44px;padding:0 16px;font:600 1rem "Open Sauce One",sans-serif;color:var(--fumaca);background:none;border:2px solid var(--pervinca);border-radius:22px 24px 20px 26px;cursor:pointer}
+@media(max-width:860px){.js .mn{display:block}.topo nav{width:100%;flex-wrap:wrap;padding-bottom:14px}.js .topo nav{display:none;flex-direction:column;align-items:stretch}.js .topo nav.on{display:flex}.topo nav .bx{justify-content:center}}
+</style>
+<header class="topo"><div class="in">
+<a class="marca" href="#inicio" aria-label="Martha, voltar ao início"><svg viewBox="280 547 1442 793" aria-hidden="true"><use href="#logo-flor" fill="#A997DF"/><use href="#logo-nome" fill="#DCCFEC"/></svg></a>
+<button class="mn" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Principal"><a href="#semana">Monte sua semana</a><a href="#funcoes">O que ela faz</a><a href="#historia">História</a><a href="#caminho">Andamento</a><a class="bx" href="#baixar">Baixar</a></nav>
+</div></header>
+
+<main id="conteudo" tabindex="-1" style="outline:0">
+<style>
+.capa{position:relative;overflow:hidden;background:var(--orquidea);color:var(--fumaca);padding-block:clamp(40px,7vw,104px) clamp(56px,8vw,120px)}
+.capa .in{position:relative;z-index:1;min-height:min(62vh,560px);display:grid;align-content:center;gap:26px}
+.capa h1{font-size:clamp(2.35rem,5.5vw,4.6rem);line-height:1.04;color:var(--lilas)}
+.capa h1 span{display:block}
+.capa p{max-width:40ch;font-size:clamp(1.0625rem,1.5vw,1.25rem)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.florzona{position:absolute;right:max(-9vw,-130px);top:50%;width:min(60vw,820px);transform:translateY(-50%);fill:var(--pervinca)}
+.florzona g g{transform-origin:0 0;animation:abre 1.1s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes abre{from{transform:scale(.25)}}
+@media(max-width:860px){.capa{padding-bottom:0}.capa .in{min-height:0}.florzona{position:relative;display:block;right:auto;top:auto;transform:none;width:min(118vw,620px);margin:8px 0 -22% auto;margin-right:-16vw}}
+</style>
+<section class="capa" id="inicio">
+<div class="in">
+<h1><span>Do tempo</span> <span>que você tem</span> <span>ao lugar</span> <span>que você quer.</span></h1>
+<p>Martha é uma assistente de estudos com IA para quem se prepara em cursinho popular e precisa fazer o vestibular caber no resto da vida.</p>
+<div class="acoes"><a class="bt" href="#semana">Montar minha semana</a><a class="bt b2" href="#caminho">Ver o andamento</a></div>
+</div>
+<svg class="florzona" id="flor-capa" viewBox="-400 -400 900 850" aria-hidden="true"></svg>
+</section>
+
+<style>
+.semana{background:var(--lilas)}
+.semana .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px clamp(32px,6vw,88px);align-items:start}
+.semana .cab{grid-column:1/-1;display:grid;gap:16px}
+.vaso{position:sticky;top:96px}
+.vaso svg{display:block;width:100%;max-width:540px;margin-inline:auto;overflow:visible}
+.vaso text{font:700 40px var(--titulo);fill:var(--orquidea);text-anchor:middle}
+.vaso .pet{fill:var(--orquidea);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.vaso .fundo{fill:var(--fumaca)}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:600;padding:0;margin-bottom:10px}
+.materias{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.materias label{position:relative;cursor:pointer}
+.materias input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.materias span{display:flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--orquidea);border-radius:22px 24px 20px 26px;color:var(--orquidea);font-weight:600}
+.materias input:checked+span{background:var(--orquidea);color:var(--fumaca)}
+.materias input:focus-visible+span{outline:3px solid var(--cafe);outline-offset:3px}
+.dia{display:grid;grid-template-columns:5.6rem minmax(0,1fr) 4.2rem;gap:0 14px;align-items:center;padding:10px 0 14px;border-bottom:2px solid color-mix(in srgb,var(--orquidea) 22%,transparent)}
+.dia label{font-family:var(--titulo);font-weight:700;font-size:1.1875rem;color:var(--orquidea)}
+.dia output{font-weight:600;text-align:right}
+.dia p{grid-column:2/-1;font-size:.9375rem;line-height:1.45}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--orquidea) var(--v,0%),var(--fumaca) var(--v,0%))}
+input[type=range]::-moz-range-track{height:10px;border-radius:6px;background:var(--fumaca)}
+input[type=range]::-moz-range-progress{height:10px;border-radius:6px;background:var(--orquidea)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:var(--orquidea);border:4px solid var(--fumaca)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--orquidea);border:4px solid var(--fumaca)}
+.resumo{margin-top:22px;font-family:var(--titulo);font-weight:700;font-size:1.375rem;line-height:1.25;color:var(--orquidea)}
+.nota{font-size:.9375rem;margin-top:12px}
+.zera{margin-top:16px;min-height:44px;padding:0;background:none;border:0;font:600 1rem "Open Sauce One",sans-serif;color:var(--orquidea);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+@media(max-width:860px){.semana .in{grid-template-columns:minmax(0,1fr)}.vaso{position:static}.vaso svg{max-width:400px}}
+@media(max-width:480px){.dia{grid-template-columns:5.2rem minmax(0,1fr) 3.7rem;gap:0 12px}.dia p{grid-column:1/-1}}
+</style>
+<section class="semana" id="semana" aria-labelledby="t-semana"><div class="in">
+<div class="cab"><h2 id="t-semana">Quanto tempo você tem de verdade?</h2><p>Cada pétala é um dia da semana. Mova os controles para as horas que sobram entre trabalho, aula e descanso, e veja a semana tomar forma.</p></div>
+<div class="vaso"><svg id="flor-semana" viewBox="-500 -490 1000 990" role="img" aria-labelledby="flor-desc"><title id="flor-desc">Flor com sete pétalas, uma para cada dia. Quanto mais tempo livre, maior a pétala.</title></svg></div>
+<form id="plano" onsubmit="return false">
+<fieldset><legend>Em que você mais precisa melhorar?</legend><div class="materias" id="materias"></div></fieldset>
+<fieldset><legend>Seu tempo livre em cada dia</legend><div id="dias"></div></fieldset>
+<p class="resumo" id="resumo" role="status"></p>
+<p class="nota">Esta é uma demonstração com regras simples. A versão com IA ainda está em desenvolvimento, e nada do que você marca aqui é enviado ou guardado.</p>
+<button class="zera" id="zera" type="button">Voltar ao exemplo</button>
+</form>
+</div></section>
+
+<style>
+.ponto{background:var(--fumaca)}
+.ponto .in{display:grid;gap:40px}
+.barras{display:grid;gap:22px;margin:0}
+.barras div{display:grid;gap:8px}
+.barras dt{font-weight:600}
+.barras dd{margin:0;display:flex;align-items:center;gap:16px;font:700 clamp(2.4rem,6vw,4.25rem)/1 var(--titulo);letter-spacing:-.03em;color:var(--orquidea)}
+.barras i{display:block;height:clamp(44px,6vw,72px);width:var(--w);border-radius:14px 22px 18px 26px;background:var(--pervinca)}
+.barras .e i{background:var(--orquidea)}
+.dupla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(32px,6vw,88px)}
+.fonte{font-size:.875rem;max-width:none}
+@media(max-width:720px){.dupla{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ponto" id="problema" aria-labelledby="t-ponto"><div class="in">
+<h2 id="t-ponto">O ponto de partida não é o mesmo para todos</h2>
+<div><p style="margin-bottom:24px">Quem concluiu o ensino médio em 2023 e entrou no ensino superior já no ano seguinte:</p>
+<dl class="barras"><div class="e"><dt>Rede estadual</dt><dd><i style="--w:27%"></i>27%</dd></div><div><dt>Rede privada</dt><dd><i style="--w:60%"></i>60%</dd></div></dl></div>
+<div class="dupla"><p>No Brasil, <strong>4,3 milhões de jovens</strong> de 14 a 24 anos estudam e trabalham ao mesmo tempo. Para eles, um cronograma feito para quem tem o dia livre não serve.</p><p>No cursinho, a coordenação acompanha turmas inteiras e nem sempre consegue ver como cada aluno está indo. Tempo, método e acompanhamento faltam justamente para quem mais precisa.</p></div>
+<p class="fonte">Fontes: <a href="https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/censo-da-educacao-superior/inep-divulga-resultado-do-censo-superior-2024">Inep, Censo da Educação Superior 2024</a> e <a href="https://agenciagov.ebc.com.br/noticias/202606/emprego-formal-alcanca-57-2-dos-jovens-ocupados-no-brasil-aponta-estudo-do-mte">Ministério do Trabalho e Emprego, com dados do 1º trimestre de 2026</a>.</p>
+</div></section>
+
+<style>
+.faz{background:var(--cafe) url(assets/agata.webp) center/cover;color:var(--fumaca);position:relative}
+.faz::before{content:"";position:absolute;inset:0;background:var(--cafe);opacity:.62}
+.faz .in{position:relative;display:grid;gap:clamp(40px,6vw,72px)}
+.faz h2{color:var(--lilas)}
+.fn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,72px) clamp(32px,6vw,88px);list-style:none;margin:0;padding:0}
+.fn li{display:grid;gap:12px;align-content:start}
+.fn h3{color:var(--lilas)}
+.tela{margin-top:8px;background:var(--fumaca);color:var(--cafe);border-radius:20px 26px 18px 28px;padding:18px 20px;font-size:.9375rem;line-height:1.4;display:grid;gap:10px}
+.tela div{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.tela div+div{border-top:2px solid var(--lilas);padding-top:10px}
+.tela b{font-weight:600}
+.tela span{text-align:right;color:var(--orquidea);font-weight:600}
+.corte{position:relative;display:block!important;height:22px;border-radius:11px 13px 10px 14px;background:var(--lilas);border:0!important;padding:0!important}
+.corte::before{content:"";position:absolute;inset:0 auto 0 0;width:58%;border-radius:inherit;background:var(--orquidea)}
+.corte::after{content:"";position:absolute;left:71%;top:-6px;bottom:-6px;width:4px;background:var(--cafe)}
+.limite{padding-top:8px}
+@media(max-width:720px){.fn{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="faz" id="funcoes" aria-labelledby="t-faz"><div class="in">
+<h2 id="t-faz">O que a Martha vai fazer por você</h2>
+<ul class="fn">
+<li><h3>Um plano que se ajusta</h3><p>Ela parte das suas horas livres e das aulas do cursinho. Se a semana sair do previsto, o plano muda com ela.</p><div class="tela"><div><b>Quarta: hora extra no trabalho</b><span>Descanso</span></div><div><b>Redação</b><span>Foi para sábado</span></div></div></li>
+<li><h3>Um caderno de erros</h3><p>Cada erro de simulado vira uma revisão, espaçada ao longo das semanas, até o assunto deixar de ser problema.</p><div class="tela"><div><b>Função do 1º grau</b><span>Rever na quinta</span></div><div><b>Crase</b><span>Rever em 12 dias</span></div></div></li>
+<li><h3>A distância até a nota de corte</h3><p>Você escolhe o curso e o vestibular. Ela mostra quanto falta e onde vale a pena ganhar pontos.</p><div class="tela"><div><b>Sua média: 58</b><span>Nota de corte: 71</span></div><div class="corte" aria-hidden="true"></div></div></li>
+<li><h3>Um painel para o cursinho</h3><p>A coordenação vê como a turma está indo e descobre cedo quem precisa de uma conversa.</p><div class="tela"><div><b>Turma da noite</b><span>27 de 32 no plano</span></div><div><b>Mais erros na semana</b><span>Geometria</span></div></div></li>
+</ul>
+<p class="limite">As telas acima são ilustrativas, com dados de exemplo. O começo é pelos principais vestibulares de São Paulo e pelo Enem. A Martha não substitui o cursinho nem o apoio psicológico, e a proteção de dados entra no projeto desde o desenho, porque parte dos alunos tem menos de 18 anos.</p>
+</div></section>
+
+<style>
+.hist{background:linear-gradient(#DCCFEC61,#DCCFEC61),url(assets/trama.webp) center/cover var(--pervinca)}
+.hist .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(32px,6vw,88px);align-items:start}
+.hist .tx{display:grid;gap:20px;font-size:1.125rem}
+.hist .ass{font-weight:600}
+@media(max-width:860px){.hist .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hist" id="historia" aria-labelledby="t-hist"><div class="in">
+<h2 id="t-hist">Por que Martha?</h2>
+<div class="tx">
+<p>Em 1888, Júlia Lopes de Almeida começou a publicar <cite>Memórias de Martha</cite>, a história de uma menina que cresce em um cortiço e estuda para ser professora.</p>
+<p>Li o livro no meu ano de vestibular e me reconheci nele. Vim da escola pública e estudei no Cursinho da Poli. Montei meu próprio plano de estudos com apoio de IA, corrigindo simulados e comparando minha média com a nota de corte. Deu certo. Depois ajudei colegas a fazer o mesmo.</p>
+<p>A Martha nasceu daí: ela estudou para mudar de vida e agora ajuda quem está tentando.</p>
+<p class="ass">Maria Eduarda Tercetti, fundadora<br>Administração, PUC-SP</p></div>
+</div></section>
+
+<style>
+.cam{background:var(--fumaca)}
+.cam .in{display:grid;gap:clamp(36px,5vw,56px)}
+.cam .cab{display:grid;gap:16px}
+.et{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;position:relative}
+.et::before{content:"";position:absolute;left:24px;right:10%;top:23px;height:4px;border-radius:2px;background:var(--lilas)}
+.et li{position:relative;display:grid;gap:6px;align-content:start}
+.et svg{width:52px;height:50px;fill:var(--pervinca);background:var(--fumaca);margin-bottom:8px}
+.et .agora svg{fill:var(--orquidea)}
+.et h3{font-size:1.3125rem}
+.et .qd{font-weight:600;color:var(--orquidea);font-size:.9375rem}
+.et p{font-size:.9375rem;line-height:1.5}
+@media(max-width:900px){.et{grid-template-columns:minmax(0,1fr);gap:28px}.et::before{left:24px;right:auto;top:20px;bottom:60px;width:4px;height:auto}.et li{grid-template-columns:52px minmax(0,1fr);gap:4px 18px}.et svg{grid-row:1/4;margin:0}.et li>:not(svg){grid-column:2}}
+</style>
+<section class="cam" id="caminho" aria-labelledby="t-cam"><div class="in">
+<div class="cab"><h2 id="t-cam">Em que pé estamos</h2><p>A Martha ainda é um projeto em fase de ideia. Antes de desenvolver o aplicativo, vamos ouvir alunos e coordenadores. As datas são previstas e podem mudar.</p></div>
+<ol class="et" id="etapas"></ol>
+</div></section>
+
+<style>
+.bai{background:var(--orquidea);color:var(--fumaca)}
+.bai .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(32px,6vw,88px);align-items:center}
+.bai .tx{display:grid;gap:20px;justify-items:start}
+.bai h2{color:var(--lilas)}
+.bai .est{font-weight:600;border:2px solid var(--pervinca);border-radius:22px 26px 20px 28px;padding:12px 22px}
+.bai svg{width:100%;max-width:440px;height:auto;margin-inline:auto}
+@media(max-width:860px){.bai .in{grid-template-columns:minmax(0,1fr)}.bai svg{max-width:300px;margin-left:-14px;order:-1}}
+footer{background:var(--cafe);color:var(--fumaca);padding-block:40px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+<section class="bai" id="baixar" aria-labelledby="t-bai"><div class="in">
+<div class="tx" id="baixar-tx"><h2 id="t-bai">A Martha ainda não está pronta para baixar</h2><p>O beta vem depois do piloto com alunos. Quando ele abrir, o download vai ficar aqui, nesta mesma página.</p><p class="est">Próxima etapa: entrevistas com alunos e coordenação</p></div>
+<svg viewBox="280 547 1442 793" role="img" aria-label="Logotipo da Martha"><use href="#logo-flor" fill="#A997DF"/><use href="#logo-nome" fill="#DCCFEC"/></svg>
+</div></section>
+</main>
+<footer><div class="in"><p id="contato">Contato: <a href="mailto:contato.oimartha@gmail.com">contato.oimartha@gmail.com</a></p></div></footer>
+
+<script>
+{
+/* ===== O QUE VOCÊ ATUALIZA ===== */
+// Quando o beta abrir, troque aberto para true e cole o link do app.
+const BETA={aberto:false,link:"",texto:"Baixar o beta da Martha"};
+// estado: "feito", "agora" ou "depois"
+const ETAPAS=[
+ {nome:"Ideia e pitch",quando:"Dezembro de 2026",estado:"agora",texto:"Nome, identidade e preparação para o EF Hult Prize."},
+ {nome:"Entrevistas",quando:"Dezembro e janeiro",estado:"depois",texto:"Conversas com alunos e coordenação sobre rotina, método e dificuldades."},
+ {nome:"Protótipo",quando:"Fevereiro de 2027",estado:"depois",texto:"Telas navegáveis, testadas com um grupo de alunos."},
+ {nome:"Piloto",quando:"Março a maio de 2027",estado:"depois",texto:"Oito semanas de uso com uma turma de cursinho popular."},
+ {nome:"Beta",quando:"Depois do piloto",estado:"depois",texto:"Download aberto nesta página."}
+];
+// E-mail de contato do rodapé.
+const CONTATO="contato.oimartha@gmail.com";
+/* ===== FIM ===== */
+
+const $=i=>document.getElementById(i);
+document.documentElement.classList.add("js");
+
+// Pétalas na ordem do logotipo, em sentido horário: ângulo, comprimento, largura, vazada
+const PET=[[-102,325,150,0],[-51,425,158,1],[-14,434,108,1],[41,380,130,0],[87,410,138,0],[127,430,108,0],[202,372,122,1]];
+const petala=(L,W,v)=>{const w=W/2,n=(x,y)=>(L*x).toFixed(0)+" "+(w*y).toFixed(0);
+ return `M${n(0,-.6)}C${n(.3,-.95)} ${n(.72,-1.12)} ${n(.91,-.68)}C${n(1.02,-.4)} ${n(1.03,.3)} ${n(.93,.66)}C${n(.74,1.12)} ${n(.3,.98)} ${n(0,.6)}Z`+(v?`M${n(.45,.1)}C${n(.58,-.42)} ${n(.74,-.56)} ${n(.87,-.3)}C${n(.84,.14)} ${n(.62,.36)} ${n(.45,.1)}Z`:"")};
+const flor=PET.map(([a,l,w,v])=>`<g transform="rotate(${a})"><path fill-rule="evenodd" d="${petala(l,w,v)}"/></g>`).join("")+'<circle r="92"/>';
+$("flor-capa").innerHTML=`<g><g>${flor}</g></g>`;
+
+// Demonstração
+const DIAS=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"],MAT=["Matemática","Redação","Linguagens","Natureza","Humanas"],EX=[60,30,60,0,30,180,120];
+const hm=m=>m<60?m+" min":Math.floor(m/60)+"h"+(m%60?String(m%60).padStart(2,"0"):"");
+const falado=m=>{const h=Math.floor(m/60),r=m%60;return m?[h&&h+(h>1?" horas":" hora"),r&&r+" minutos"].filter(Boolean).join(" e "):"sem tempo livre"};
+$("materias").innerHTML=MAT.map((m,i)=>`<label><input type="radio" name="mat" id="mat${i}" value="${i}"${i?"":" checked"}><span>${m}</span></label>`).join("");
+$("dias").innerHTML=DIAS.map((d,i)=>`<div class="dia"><label for="d${i}">${d}</label><input type="range" id="d${i}" min="0" max="240" step="30" value="${EX[i]}" aria-describedby="p${i}"><output for="d${i}" id="o${i}"></output><p id="p${i}"></p></div>`).join("");
+// Aqui todas as pétalas têm o mesmo tamanho máximo (4 horas), para a comparação ser justa.
+const giro=(i,x)=>`<g transform="rotate(${PET[i][0]})">${x}</g>`,SETE=[0,1,2,3,4,5,6];
+$("flor-semana").insertAdjacentHTML("beforeend",
+ SETE.map(i=>giro(i,`<path class="fundo" d="${petala(390,140,0)}"/>`)).join("")+
+ SETE.map(i=>giro(i,`<path class="pet" id="g${i}" fill-rule="evenodd" d="${petala(390,140,PET[i][3])}"/>`)).join("")+
+ '<circle r="58" fill="#791E94"/>'+
+ SETE.map(i=>{const r=PET[i][0]*Math.PI/180;return `<text x="${(Math.cos(r)*440).toFixed(0)}" y="${(Math.sin(r)*440+13).toFixed(0)}">${DIAS[i].slice(0,3)}</text>`}).join(""));
+function montar(){
+ const foco=+document.querySelector("[name=mat]:checked").value,outras=MAT.filter((_,i)=>i!==foco),min=DIAS.map((_,i)=>+$("d"+i).value),maior=Math.max(...min);
+ let k=0,vez=0,total=0,noFoco=0,sim=false;
+ min.forEach((m,i)=>{
+  const e=$("d"+i),p=[];total+=m;
+  let r=m;const pega=(n,t,f)=>{p.push(`${n} (${hm(t)})`);r-=t;if(f)noFoco+=t};
+  if(m===30)vez++%2?pega(MAT[foco],30,1):pega("Revisão de erros",30);
+  else if(m){
+   if(!sim&&m===maior&&m>=120){sim=true;pega("Simulado curto",60)}
+   pega("Revisão de erros",m>=150?30:15);
+   let f=true;const b={};
+   while(r>0){const t=Math.min(r,60),n=f?MAT[foco]:outras[k++%outras.length];b[n]=(b[n]||0)+t;r-=t;if(f)noFoco+=t;f=!f}
+   for(const n in b)p.push(`${n} (${hm(b[n])})`);
+  }
+  $("p"+i).textContent=p.length?p.join(", "):"Descanso. Também faz parte do plano.";
+  $("o"+i).textContent=hm(m).replace(/^0 min$/,"0h");
+  e.style.setProperty("--v",m/2.4+"%");e.setAttribute("aria-valuetext",falado(m));
+  const s=m?.3+.7*m/240:0;$("g"+i).style.transform=`scale(${s.toFixed(3)},${(m?.55+.45*s:0).toFixed(3)})`;
+ });
+ $("resumo").textContent=total?`Você tem ${falado(total)} na semana.${noFoco?` ${MAT[foco]} fica com ${falado(noFoco)}.`:""}`:"Nenhum tempo livre nesta semana. Comece com 30 minutos em um único dia.";
+}
+$("plano").addEventListener("input",montar);
+$("zera").addEventListener("click",()=>{EX.forEach((v,i)=>$("d"+i).value=v);$("mat0").checked=true;montar()});
+montar();
+
+// Andamento
+const mini='<svg viewBox="-450 -420 920 870" aria-hidden="true">'+flor+"</svg>",ST={feito:"Concluída. ",agora:"Etapa atual. ",depois:""};
+$("etapas").innerHTML=ETAPAS.map(e=>`<li class="${e.estado==="depois"?"":"agora"}"${e.estado==="agora"?' aria-current="step"':""}>${mini}<h3>${e.nome}</h3><p class="qd">${ST[e.estado]}${e.quando}</p><p>${e.texto}</p></li>`).join("");
+if(CONTATO){const a=document.createElement("a");a.href="mailto:"+CONTATO;a.textContent=CONTATO;$("contato").replaceChildren("Contato: ",a)}
+if(BETA.aberto&&BETA.link)$("baixar-tx").innerHTML=`<h2 id="t-bai">O beta da Martha está aberto</h2><p>Baixe, use na sua semana e conte o que funcionou.</p><a class="bt" href="${BETA.link}">${BETA.texto}</a>`;
+
+// Menu no celular
+const bm=$("menu"),nav=$("nav"),abre=v=>{nav.classList.toggle("on",v);bm.setAttribute("aria-expanded",v)};
+bm.addEventListener("click",()=>abre(!nav.classList.contains("on")));
+nav.addEventListener("click",e=>{if(e.target.closest("a"))abre(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("on")){abre(false);bm.focus()}});
+}
+</script>
+</body>
+</html>
